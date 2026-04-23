@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Candidate Profile — Senior Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0e1a; --surface: #111827; --surface2: #1a2235; --border: #1e2d47;
+      --accent: #00d4ff; --accent2: #7c3aed; --accent3: #10b981;
+      --text: #e2e8f0; --muted: #64748b; --dim: #94a3b8; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px; pointer-events: none; z-index: 0;
+    }
+    .page { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+    header { padding: 4rem 0 3rem; animation: fadeUp 0.9s ease both; border-bottom: 1px solid var(--border); }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; }
+
+    .clearance-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.5);
+      border-radius: 4px; padding: 0.35rem 0.85rem;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.1em; color: #a78bfa; text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .clearance-dot { width: 6px; height: 6px; border-radius: 50%; background: #a78bfa; animation: pulse 2s infinite; }
+
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--white); }
+    h1 span { display: block; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .title-line { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 1rem; margin-bottom: 1.25rem; }
+    .tagline { font-size: 1rem; color: var(--dim); font-weight: 300; max-width: 560px; line-height: 1.7; }
+
+    .avatar { width: 110px; height: 110px; border-radius: 8px; background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.25)); border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+
+    .contact-strip { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); animation: fadeUp 0.9s 0.1s ease both; }
+    .contact-item { display: flex; align-items: center; gap: 0.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .contact-item:hover { color: var(--accent); }
+    .contact-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    section { padding: 3rem 0; border-bottom: 1px solid var(--border); animation: fadeUp 0.8s ease both; }
+    section:nth-of-type(2) { animation-delay: 0.15s; }
+    section:nth-of-type(3) { animation-delay: 0.22s; }
+    section:nth-of-type(4) { animation-delay: 0.29s; }
+    section:nth-of-type(5) { animation-delay: 0.36s; }
+    section:nth-of-type(6) { animation-delay: 0.43s; }
+    section:nth-of-type(7) { animation-delay: 0.50s; }
+
+    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .section-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+    .section-rule { flex: 1; height: 1px; background: var(--border); }
+
+    .summary-text { font-size: 0.97rem; line-height: 1.8; color: var(--dim); font-weight: 300; max-width: 720px; }
+    .summary-text strong { color: var(--accent); font-weight: 500; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .metric { background: var(--surface); padding: 1.75rem 1.25rem; text-align: center; transition: background 0.2s; }
+    .metric:hover { background: var(--surface2); }
+    .metric-value { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent); display: block; line-height: 1; }
+    .metric-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.5rem; display: block; }
+
+    .exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border); }
+    .exp-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .exp-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; line-height: 1.5; }
+    .exp-company { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--accent3); margin-top: 0.4rem; }
+    .exp-role { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.75rem; }
+    .exp-desc { font-size: 0.88rem; color: var(--dim); line-height: 1.7; font-weight: 300; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+    .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.06em; padding: 0.2rem 0.6rem; border-radius: 3px; }
+    .tag-blue  { background: rgba(0,212,255,0.1);  border: 1px solid rgba(0,212,255,0.3);  color: var(--accent); }
+    .tag-green { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: var(--accent3); }
+    .tag-purple{ background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.3); color: #a78bfa; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+    .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; transition: border-color 0.2s, background 0.2s; }
+    .skill-card:hover { border-color: rgba(0,212,255,0.3); background: var(--surface2); }
+    .skill-card h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem; }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .skill-list li { font-size: 0.83rem; color: var(--dim); font-weight: 300; display: flex; align-items: center; gap: 0.5rem; }
+    .skill-list li::before { content: '›'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .edu-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+    .edu-degree { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--white); line-height: 1.3; }
+    .edu-school { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+
+    .certs { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .cert-badge { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.6rem 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--dim); }
+    .cert-icon { width: 14px; height: 14px; fill: none; stroke: var(--accent3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .cta-section { border-bottom: none; padding: 3rem 0 0; }
+    .cta-inner { background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,58,237,0.08)); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 3rem; text-align: center; }
+    .cta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .cta-text { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white); margin-bottom: 0.75rem; }
+    .cta-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 0.8rem 2rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: var(--bg); border: 1px solid var(--accent); }
+    .btn-primary:hover { background: #00b8e0; box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+    .btn-secondary { background: transparent; color: var(--accent); border: 1px solid rgba(0,212,255,0.4); }
+    .btn-secondary:hover { background: rgba(0,212,255,0.08); border-color: var(--accent); }
+
+    footer { text-align: center; padding: 3rem 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--border); letter-spacing: 0.12em; text-transform: uppercase; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    @media (max-width: 640px) {
+      .header-top { flex-direction: column-reverse; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .edu-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2.2rem; }
+      .cta-inner { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="clearance-badge"><span class="clearance-dot"></span> TS/SCI with CI Poly — Active Clearance</div>
+        <h1>Candidate<br><span>Profile #AE-001</span></h1>
+        <div class="title-line">// Aerospace · Systems · Data Engineering · Geospatial</div>
+        <p class="tagline">M.S. Aerospace Engineer and Systems Engineer with 14+ years delivering mission-critical software for defense, space operations, and GEOINT — from real-time satellite tracking pipelines to analyst-facing dashboards.</p>
+      </div>
+      <div class="avatar">AE</div>
+    </div>
+  </header>
+
+  <div class="contact-strip">
+    <span class="contact-item">
+      <svg class="contact-icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      Washington, DC
+    </span>
+    <span class="contact-item">
+      <svg class="contact-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      PhD Candidate — Industrial &amp; Systems Engineering
+    </span>
+    <a href="mailto:peter@secureitstaffing.net" class="contact-item">
+      <svg class="contact-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      peter@secureitstaffing.net
+    </a>
+  </div>
+
+  <section>
+    <div class="section-header"><span class="section-num">01</span><h2>At a Glance</h2><div class="section-rule"></div></div>
+    <div class="metrics">
+      <div class="metric"><span class="metric-value">14+</span><span class="metric-label">Years Experience</span></div>
+      <div class="metric"><span class="metric-value">5</span><span class="metric-label">Graduate Degrees</span></div>
+      <div class="metric"><span class="metric-value">TS/SCI</span><span class="metric-label">Active Clearance</span></div>
+      <div class="metric"><span class="metric-value">2</span><span class="metric-label">Published Books</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header"><span class="section-num">02</span><h2>Summary</h2><div class="section-rule"></div></div>
+    <p class="summary-text">Aerospace and Systems Engineer with an <strong>M.S. in Aerospace Engineering</strong> and <strong>14+ years</strong> building mission software across government, defense, and space operations. Deep expertise in <strong>.NET/C#, Java, Python, SQL, and Tableau</strong> — from near-real-time object tracking pipelines to satellite reconnaissance workflows. Experienced in GEOINT data exploitation, space modeling and simulation with STK, and enterprise REST/JSON service design. Currently pursuing a <strong>PhD in Industrial &amp; Systems Engineering</strong> with research in neural networks for unmanned systems and an encryption toolchain prototype. Holds an active <strong>TS/SCI with CI Poly</strong> clearance with prior U.S. Army Geospatial Engineer (Active Duty) service.</p>
+  </section>
+
+  <section>
+    <div class="section-header"><span class="section-num">03</span><h2>Professional Experience</h2><div class="section-rule"></div></div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Feb 2025 – Nov 2025</div>
+        <div class="exp-company">Federal Contractor — Data Engineering</div>
+      </div>
+      <div>
+        <div class="exp-role">Data Engineer</div>
+        <p class="exp-desc">Built near-real-time pipelines using Apache NiFi, Kafka, and HBase supporting mission workflows for object tracking and categorization. Developed processing and enrichment in Python + Java with schema enforcement and validation. Implemented C#/.NET utilities to expose REST/JSON endpoints for downstream consumers. Designed Tableau dashboards tracking operational KPIs — latency, completeness, anomaly counts, and throughput.</p>
+        <div class="exp-tags">
+          <span class="tag tag-blue">Apache NiFi</span><span class="tag tag-blue">Kafka</span><span class="tag tag-blue">HBase</span>
+          <span class="tag tag-blue">Python</span><span class="tag tag-blue">C#/.NET</span>
+          <span class="tag tag-green">Tableau</span><span class="tag tag-purple">Real-Time Pipelines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Apr 2024 – Jan 2025</div>
+        <div class="exp-company">Defense Contractor — Space Systems</div>
+      </div>
+      <div>
+        <div class="exp-role">Systems Engineer</div>
+        <p class="exp-desc">Delivered software and analytics for space systems at NRL using Python, C#/.NET, Java, JSON, and Tableau. Built C#/.NET analysis tooling to ingest and validate mission datasets. Implemented Java-based batch/stream processing aligned to mission timelines. Defined and enforced JSON schema contracts for mission artifacts. Produced Tableau dashboards for coverage/access summaries, event timelines, and outlier detection.</p>
+        <div class="exp-tags">
+          <span class="tag tag-blue">Java</span><span class="tag tag-blue">C#/.NET</span><span class="tag tag-blue">JSON Schemas</span>
+          <span class="tag tag-green">Tableau</span><span class="tag tag-purple">Space Systems</span><span class="tag tag-purple">NRL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Dec 2022 – Apr 2024</div>
+        <div class="exp-company">Defense Contractor — Space Operations</div>
+      </div>
+      <div>
+        <div class="exp-role">Space System Engineer</div>
+        <p class="exp-desc">Built and supported ground software for satellite reconnaissance and space-operations workflows. Developed C#/.NET services integrating mission data feeds and publishing REST/JSON products. Implemented Java analytics modules for batch pipelines and feature extraction. Automated STK-driven access, coverage, and revisit analysis with Python. Delivered Tableau reporting for mission KPIs and data quality metrics.</p>
+        <div class="exp-tags">
+          <span class="tag tag-blue">STK</span><span class="tag tag-blue">Python</span><span class="tag tag-blue">C#/.NET</span><span class="tag tag-blue">Java</span>
+          <span class="tag tag-green">Tableau</span><span class="tag tag-purple">Satellite Recon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Nov 2022 – Dec 2023</div>
+        <div class="exp-company">Federal Contractor — GEOINT / Intelligence</div>
+      </div>
+      <div>
+        <div class="exp-role">Data Engineer / Geospatial Engineer</div>
+        <p class="exp-desc">Backend developer for a national intelligence agency's GEOINT and topography workflows. Built ingestion and transformation routines normalizing geospatial attributes and producing JSON-based outputs. Created C#/.NET service integration components for classified GEOINT pipelines. Implemented Java batch transformation utilities. Produced Tableau dashboards enabling analysts to monitor data quality, feature completeness, and trend metrics.</p>
+        <div class="exp-tags">
+          <span class="tag tag-blue">Python</span><span class="tag tag-blue">SQL</span><span class="tag tag-blue">C#/.NET</span>
+          <span class="tag tag-green">GEOINT</span><span class="tag tag-green">Tableau</span><span class="tag tag-purple">NGA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">2018 – 2022</div>
+        <div class="exp-company">U.S. Army (Active Duty)</div>
+      </div>
+      <div>
+        <div class="exp-role">Geospatial Engineer (12Y)</div>
+        <p class="exp-desc">Delivered mission geospatial products and operational analytics under active-duty, time-sensitive conditions. Automated geospatial processing in Python, standardized attribute structures with JSON, built C#/.NET utilities for GIS output validation and packaging, and presented terrain impact analytics via Tableau for leadership briefs. Maintained coordinate-system discipline and structured reporting throughout.</p>
+        <div class="exp-tags">
+          <span class="tag tag-blue">ArcGIS</span><span class="tag tag-blue">Python</span>
+          <span class="tag tag-green">Geospatial</span><span class="tag tag-green">Tableau</span><span class="tag tag-purple">Active Duty</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header"><span class="section-num">04</span><h2>Technical Skills</h2><div class="section-rule"></div></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <ul class="skill-list">
+          <li>Python (Advanced)</li><li>C# / .NET (Advanced)</li><li>Java (Advanced)</li>
+          <li>SQL</li><li>MATLAB</li><li>Regex</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Data Engineering</h3>
+        <ul class="skill-list">
+          <li>Apache NiFi</li><li>Kafka</li><li>HBase</li>
+          <li>ETL Pipelines</li><li>Streaming Workflows</li><li>pandas / NumPy</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>APIs &amp; Integration</h3>
+        <ul class="skill-list">
+          <li>REST Services</li><li>JSON Schemas &amp; Contracts</li><li>Serialization</li>
+          <li>Schema Enforcement</li><li>Palantir Foundry</li><li>ETL Interfaces</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>BI / Reporting</h3>
+        <ul class="skill-list">
+          <li>Tableau (Advanced)</li><li>Dashboard Design</li><li>KPI Definition</li>
+          <li>Calculated Fields</li><li>Anomaly Monitoring</li><li>Operational Extracts</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Space &amp; Geospatial</h3>
+        <ul class="skill-list">
+          <li>STK (M&amp;S)</li><li>ArcGIS / ArcGIS Pro</li><li>Access / Coverage Analysis</li>
+          <li>Ephemeris / Trajectory</li><li>GEOINT Workflows</li><li>Terrain Analysis</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Systems &amp; Process</h3>
+        <ul class="skill-list">
+          <li>Systems Engineering</li><li>Agile / Scrum</li><li>CI/CD Concepts</li>
+          <li>Git</li><li>JIRA</li><li>Structured Logging</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header"><span class="section-num">05</span><h2>Education</h2><div class="section-rule"></div></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">In Progress (2025–2028)</div>
+        <div class="edu-degree">PhD — Industrial &amp; Systems Engineering</div>
+        <div class="edu-school">University of Tennessee · Neural networks, navigation vision tooling, encryption toolchain</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2025</div>
+        <div class="edu-degree">MBA</div>
+        <div class="edu-school">Mercer University</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2020–2023</div>
+        <div class="edu-degree">M.S. — Medical Science</div>
+        <div class="edu-school">University of Florida</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2020–2021</div>
+        <div class="edu-degree">M.S. — Aerospace Engineering</div>
+        <div class="edu-school">Oklahoma State University · Space &amp; Aviation</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2018</div>
+        <div class="edu-degree">B.S. — Industrial &amp; Systems Engineering</div>
+        <div class="edu-school">Kennesaw State University · GIS Minor</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2016</div>
+        <div class="edu-degree">Study Abroad</div>
+        <div class="edu-school">University of Marburg, Germany</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header"><span class="section-num">06</span><h2>Certifications &amp; Publications</h2><div class="section-rule"></div></div>
+    <div class="certs">
+      <div class="cert-badge"><svg class="cert-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Python Certificate (2020)</div>
+      <div class="cert-badge"><svg class="cert-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Agile Certificate (2020)</div>
+      <div class="cert-badge"><svg class="cert-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Palantir Foundry Certificate (2021)</div>
+      <div class="cert-badge"><svg class="cert-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Published Author — Aerospace Engineering</div>
+      <div class="cert-badge"><svg class="cert-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Published Author — Cybersecurity</div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-label">// Next Step</div>
+      <div class="cta-text">Interested in this candidate?</div>
+      <p class="cta-sub">Contact our team to schedule an introduction or request full documentation.</p>
+      <div class="cta-buttons">
+        <a href="mailto:peter@secureitstaffing.net" class="btn btn-primary">Contact Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Presented by Your Recruiting Firm &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Do Not Distribute</footer>
+</div>
+</body>
+</html>
